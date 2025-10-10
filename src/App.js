@@ -14,7 +14,7 @@ import './App.css';
 // Import your images (update paths as needed)
 import qrcode from "./qrcode.jpg";
 import akhil from "./photos/akhil.png";
-import nikhilesh from "./photos/nikhilesh.png";
+import nikhilesh from "./photos/nikhilesh.jpeg";
 import hari from "./photos/Hari Krish.jpg";
 import radhika from "./photos/radhika.jpg";
 import sarayu from "./photos/sarayu.jpg";
