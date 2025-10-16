@@ -1,19 +1,13 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { LazyLoadImage } from 'react-lazy-load-image-component';
 import 'react-lazy-load-image-component/src/effects/blur.css';
-import { QRCode } from 'react-qrcode-logo';
+
 import './App.css';
 
-
-
-
-
-
-
-
 // Import your images (update paths as needed)
-import qrcode from "./qrcode.jpg";
-import akhil from "./photos/akhil.png";
+
+import akhil from "./photos/akhil.jpeg";
+import nagewarao from "./photos/nagewarao.jpg";
 import nikhilesh from "./photos/nikhilesh.jpeg";
 import hari from "./photos/Hari Krish.jpg";
 import radhika from "./photos/radhika.jpg";
@@ -49,7 +43,6 @@ function App() {
   
   // Create refs for each section
   const homeRef = useRef(null);
-  const recruitmentRef = useRef(null);
   const verticalsRef = useRef(null);
   const eventsRef = useRef(null);
 
@@ -61,7 +54,6 @@ function App() {
       // Determine which section is in view
       const sections = [
         { id: 'home', ref: homeRef },
-        { id: 'recruitment', ref: recruitmentRef },
         { id: 'verticals', ref: verticalsRef },
         { id: 'events', ref: eventsRef }
       ];
@@ -110,6 +102,15 @@ function App() {
       { name: "Nikhilesh", image: nikhilesh, role: "Vice Team Representative", phone: "7207336271" },
       { name: "Hari Krishna", image: hari, role: "Vice Team Representative", phone: "7671873341" }
     ]
+  };
+
+  // E-Cell Director data
+  const ecellDirector = {
+    name: "Dr B Nageswara Rao",
+    position: "PROFESSOR",
+    phone: "8074151944",
+    email: "director_ies@vignan.ac.in",
+    image: nagewarao // Replace with actual director image if available
   };
 
   // Updated data for verticals (leads and secretaries) - no phone fields
@@ -184,13 +185,11 @@ function App() {
           "/events/bquiz.jpg",
           "/events/bquiz1.jpg",
           "/events/bquiz2.jpg"
-        
         ]
       }
     ],
     upcoming: [
-      { name: "Case Study", date: "Not yet decided", description: "Present a company’s journey — its success or failure — and highlight the key reasons behind it." }
-     
+      { name: "Case Study", date: "Not yet decided", description: "Present a company's journey — its success or failure — and highlight the key reasons behind it." }
     ]
   };
 
@@ -238,14 +237,6 @@ function App() {
             </li>
             <li className="nav-item">
               <button 
-                className={`nav-link ${activeSection === 'recruitment' ? 'active' : ''}`}
-                onClick={() => scrollToSection(recruitmentRef)}
-              >
-                Recruitment
-              </button>
-            </li>
-            <li className="nav-item">
-              <button 
                 className={`nav-link ${activeSection === 'verticals' ? 'active' : ''}`}
                 onClick={() => scrollToSection(verticalsRef)}
               >
@@ -276,15 +267,17 @@ function App() {
                 className="cta-button" 
                 data-aos="fade-up" 
                 data-aos-delay="400"
-                onClick={() => scrollToSection(recruitmentRef)}
+                onClick={() => scrollToSection(verticalsRef)}
               >
-                Join Us Now
+                Stand Out Of The Crowd
               </button>
             </div>
           </div>
           <div className="container">
-            <h2 data-aos="fade-right">Welcome to Vignan's E-Cell</h2>
-            <p data-aos="fade-right" data-aos-delay="200">We are a student-run organization dedicated to promoting entrepreneurship and innovation among students. Our mission is to create a ecosystem where ideas flourish and transform into successful ventures.</p>
+            <div className="welcome-content">
+              <h2 data-aos="fade-right">Welcome to Vignan's E-Cell</h2>
+              <p data-aos="fade-right" data-aos-delay="200">We are a student-run organization dedicated to promoting entrepreneurship and innovation among students. Our mission is to create a ecosystem where ideas flourish and transform into successful ventures.</p>
+            </div>
             
             <div className="features">
               <div className="feature-card" data-aos="flip-left" data-aos-delay="300">
@@ -306,52 +299,33 @@ function App() {
           </div>
         </section>
 
-        {/* Recruitment Section */}
-        <section ref={recruitmentRef} className="section recruitment-section">
-          <div className="container">
-            <h2 data-aos="fade-right">Vignan's Entrepreneurship Cell Recruitment 2K25</h2>
-            <div className="recruitment-content">
-              <div className="recruitment-text" data-aos="fade-right">
-                <p>If you aspire to stand out from the crowd and drive innovation, 
-this is your moment to unleash your creativity and showcase your unique ideas. 
-We believe that every individual has the power to inspire change and make a real impact. 
-Join us in this journey of learning, collaboration, and growth as we celebrate 
-innovative thoughts, bold initiatives, and fresh perspectives that shape the future.
-</p>
-<br></br>
-          <p> For more details contact: </p>      <p className="contact-info">Akhil - 63026 27565</p>
-                
-                
-              
-              </div>
-              <div className="qr-code" data-aos="zoom-in" data-aos-delay="300">
-                <div className="qr-container">
-                  <QRCode 
-                    value="https://vignan-ecell-join.com" 
-                    size={200}
-                    logoImage={qrcode}
-                    logoWidth={50}
-                    logoHeight={50}
-                    logoOpacity={0.9}
-                    removeQrCodeBehindLogo={true}
-                    ecLevel="M"
-                    quietZone={10}
-                  />
-                  <p>Scan to join</p>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
         {/* Verticals Section */}
         <section ref={verticalsRef} className="section verticals-section">
           <div className="container">
-            <h2 data-aos="fade-right">Our Team</h2>
+            {/* E-Cell Director */}
+            <div className="director-section" data-aos="fade-up">
+              <h2>E-Cell Director</h2>
+              <div className="director-card">
+                <div className="director-image">
+                  <LazyLoadImage
+                    src={ecellDirector.image}
+                    alt={ecellDirector.name}
+                    effect="blur"
+                  />
+                </div>
+                <div className="director-info">
+                  <h3>{ecellDirector.name}</h3>
+                  <p className="director-position">{ecellDirector.position}</p>
+                  <p className="director-contact">PH: {ecellDirector.phone}</p>
+                  <p className="director-email">Email: {ecellDirector.email}</p>
+                </div>
+              </div>
+            </div>
+
+            <h2 data-aos="fade-right" style={{marginTop: '4rem'}}>Our Team</h2>
             
             {/* Team Representatives */}
             <div className="team-representatives" data-aos="fade-up">
-              <h3>Leadership</h3>
               <div className="reps-container">
                 <div className="team-rep-card" data-aos="zoom-in" data-aos-delay="100">
                   <div className="member-image">
@@ -465,22 +439,21 @@ innovative thoughts, bold initiatives, and fresh perspectives that shape the fut
         {/* Events Section */}
         <section ref={eventsRef} className="section events-section">
           <div className="container">
-            <h2 data-aos="fade-right">Events</h2>
+            <h2 className="events-heading" data-aos="fade-right">Events</h2>
             
-            <div className="events-container">
-              <div className="upcoming-events" data-aos="fade-right">
+            <div className="events-container-vertical">
+              <div className="upcoming-events-vertical" data-aos="fade-up">
                 <h3>Upcoming Events</h3>
                 {eventsData.upcoming.map((event, index) => (
                   <div key={index} className="event-card" data-aos="zoom-in" data-aos-delay={index * 100}>
                     <h4>{event.name}</h4>
                     <p className="event-date">{event.date}</p>
                     <p>{event.description}</p>
-                    
                   </div>
                 ))}
               </div>
               
-              <div className="past-events" data-aos="fade-left">
+              <div className="past-events-vertical" data-aos="fade-up" data-aos-delay="200">
                 <h3>Past Events</h3>
                 {eventsData.past.map((event, index) => (
                   <div key={index} className="event-card" data-aos="zoom-in" data-aos-delay={index * 100}>
@@ -517,7 +490,6 @@ innovative thoughts, bold initiatives, and fresh perspectives that shape the fut
               <h4>Quick Links</h4>
               <ul>
                 <li><button onClick={() => scrollToSection(homeRef)}>Home</button></li>
-                <li><button onClick={() => scrollToSection(recruitmentRef)}>Recruitment</button></li>
                 <li><button onClick={() => scrollToSection(verticalsRef)}>Verticals</button></li>
                 <li><button onClick={() => scrollToSection(eventsRef)}>Events</button></li>
               </ul>
